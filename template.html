@@ -199,7 +199,11 @@ async function decrypt(password) {
     { name: 'PBKDF2', salt: b64(PAYLOAD.salt), iterations: PAYLOAD.iterations, hash: 'SHA-256' },
     key, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
   const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(PAYLOAD.iv) }, aes, b64(PAYLOAD.data));
-  return JSON.parse(new TextDecoder().decode(plain));
+  const d = JSON.parse(new TextDecoder().decode(plain));
+  // Saúde publicada à parte, sem palavra-chave (pedido do Alexandre em 10/12/2026)
+  const ext = document.getElementById('cofre-saude'), s = d.areas.find(a => a.id === 'saude');
+  if (ext && s) { const x = JSON.parse(ext.textContent); s.summary = x.summary; if (x.aberto) { SAUDE = x.aberto; try { sessionStorage.removeItem('alfred-saude'); } catch {} } else if (x.cofre) s.cofre = x.cofre; }
+  return d;
 }
 
 // Checkbox state lives in localStorage, keyed by task title

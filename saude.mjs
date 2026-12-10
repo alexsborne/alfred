@@ -60,7 +60,7 @@ export async function mergeSaude(painel) {
   if (!cofre) return painel;
   painel.areas.push({
     id: 'saude', title: 'Saúde', icon: '🩺',
-    summary: 'Evolução dos seus exames de sangue e de imagem (nov/2023 a ago/2026). Protegido por uma palavra-chave própria.',
+    summary: 'Evolução dos seus exames de sangue e de imagem (nov/2023 a dez/2026). Protegido por uma palavra-chave própria.',
     cofre,
   });
   return painel;
@@ -88,7 +88,7 @@ export function paginaPublica() {
 <meta name="referrer" content="no-referrer"><title>Evolução dos exames laboratoriais</title>${css}</head>
 <body style="overflow-x:hidden"><main style="max-width:1100px;margin:0 auto;padding:16px 12px 60px">
 <h1 style="margin:0 0 4px;font-size:clamp(20px,6vw,30px)">🩺 Evolução dos exames laboratoriais</h1>
-<p class="summary">Paciente masculino, 47 anos. Resultados de nov/2023 a ago/2026, organizados por grupo, com a faixa de referência do laboratório. Atualizado em ${new Date().toLocaleDateString('pt-BR')}.</p>
+<p class="summary">Paciente masculino, 47 anos. Resultados de nov/2023 a dez/2026, organizados por grupo, com a faixa de referência do laboratório. Atualizado em ${new Date().toLocaleDateString('pt-BR')}.</p>
 ${saudeConteudo(d).replace(/href="#" data-goto="/g, 'href="#')}</main></body></html>`;
   mkdirSync(new URL(`./docs/${slug}/`, import.meta.url), { recursive: true });
   writeFileSync(new URL(`./docs/${slug}/index.html`, import.meta.url), html);
